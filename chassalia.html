@@ -801,9 +801,7 @@
           <button type="button" class="seg-btn interactive" id="btn-simple" data-set-view="simple">一般模式</button>
           <button type="button" class="seg-btn interactive active" id="btn-pro" data-set-view="pro">專業模式</button>
         </div>
-        <button type="button" class="icon-btn interactive lang-btn" id="btn-lang" aria-label="切換中英文 / Switch Language" title="切換中英文 / Switch Language">
-          <span data-l="zh" class="is-cur">中</span><span style="opacity:0.4;">/</span><span data-l="en">Eng</span>
-        </button>
+        <button type="button" class="icon-btn interactive lang-btn" id="btn-lang" aria-label="Switch to English / 切換英文" title="Switch to English / 切換英文">Eng</button>
         <button type="button" class="icon-btn interactive" id="btn-theme" aria-label="切換為淺色主題" title="切換為淺色主題" style="width:30px; padding:0;">
           <span id="theme-icon" aria-hidden="true" style="display:inline-flex; align-items:center; justify-content:center;"></span>
         </button>
@@ -1195,9 +1193,13 @@
     function applyLang(lang) {
       state.lang = lang === "en" ? "en" : "zh";
       document.documentElement.setAttribute("lang", isEn() ? "en" : "zh-Hant");
-      document.querySelectorAll("#btn-lang [data-l]").forEach(sp => {
-        sp.classList.toggle("is-cur", sp.getAttribute("data-l") === state.lang);
-      });
+      const langBtn = document.getElementById("btn-lang");
+      if (langBtn) {
+        langBtn.textContent = isEn() ? "中" : "Eng";
+        const tip = isEn() ? "切換為繁體中文" : "Switch to English";
+        langBtn.setAttribute("aria-label", tip);
+        langBtn.setAttribute("title", tip);
+      }
       try { localStorage.setItem("primavera_lang", state.lang); } catch (e) {}
 
       renderStaticChrome();
